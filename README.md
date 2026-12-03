@@ -1,6 +1,6 @@
 # Two-point bounds for smooth convex functions on open sets
 
-Yitzchak Shmalo, December 2026.
+Yitzchak Shmalo, December 2026. Zenodo: https://doi.org/10.5281/zenodo.24783462
 
 For convex functions with Lipschitz gradient on an open convex set, Drori (J. Convex Anal. 27 (2020), 1303-1314,
 arXiv:1812.02419) bounded f(y), given f(x) and the two gradients, by the values B_N <= U_N of a convex program on
