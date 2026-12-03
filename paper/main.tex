@@ -802,23 +802,25 @@ The programs $U_N$ and $B_N$ were solved from their definition~\eqref{eq:drori} 
 Clarabel through cvxpy, and $U$ by minimizing $\Phi$ with adaptive quadrature in scipy. Table~\ref{tab:rate} shows the
 data of Example~\ref{ex:half}. For $N\le64$ the two solutions of the finite program, the direct one and the
 minimization of the finite dual $\Phi_N$ of Section~\ref{sec:rate}, agree to $10^{-7}$, and $U-U_N=B_N-B$ to $10^{-7}$;
-the last column approaches $\kappa=0.0345128793$. For $N=128$ and $256$ only the finite dual was solved.
+the last column approaches $\kappa=0.0345128793$. For $N=128$ and $256$ only the finite dual was solved. By weak
+duality every value of $\Phi_N$ bounds $U_N$ from above; in Table~\ref{tab:fig3} the entries $B_{50}$ and $U_{50}$ at
+$s=0.52$ come from $\Phi_{50}$, which lies $7\cdot10^{-7}$ below the value returned by the direct solver.
 
 \begin{table}[ht]
 \centering
 \caption{$v=(1,0)$, $h=(\frac12,\frac25)$: $U=0.3332694712$, $B=0.1667305288$.}\label{tab:rate}
 \begin{tabular}{rccc}
 $N$ & $U_N$ & $B_N$ & $N^2(U-U_N)$\\ \hline
-1 & 0.2950000000 & 0.2050000000 & 0.0382694712\\
-2 & 0.3250000000 & 0.1750000000 & 0.0330778850\\
-3 & 0.3293492046 & 0.1706507954 & 0.0352823983\\
-4 & 0.3310999414 & 0.1689000586 & 0.0347124767\\
-8 & 0.3327292282 & 0.1672707718 & 0.0345755894\\
-16 & 0.3331345958 & 0.1668654042 & 0.0345286624\\
-32 & 0.3332357654 & 0.1667642346 & 0.0345168314\\
-64 & 0.3332610460 & 0.1667389540 & 0.0345138677\\
-128 & 0.3332673647 & & 0.0345131264\\
-256 & 0.3332689446 & & 0.0345129411
+1 & 0.29500000 & 0.20500000 & 0.0382694712\\
+2 & 0.32500000 & 0.17500000 & 0.0330778850\\
+3 & 0.32934920 & 0.17065080 & 0.0352823983\\
+4 & 0.33109994 & 0.16890006 & 0.0347124767\\
+8 & 0.33272923 & 0.16727077 & 0.0345755894\\
+16 & 0.33313459 & 0.16686541 & 0.0345286624\\
+32 & 0.33323576 & 0.16676424 & 0.0345168314\\
+64 & 0.33326105 & 0.16673895 & 0.0345138677\\
+128 & 0.33326736 & & 0.0345131264\\
+256 & 0.33326894 & & 0.0345129411
 \end{tabular}
 \end{table}
 
@@ -834,7 +836,7 @@ $B_N=B=\frac14$, $U_N=U=\frac1{\sqrt2}-\frac14$ for every $N$, as Theorem~\ref{t
 \small
 \begin{tabular}{cccccccccc}
 $s$ & $s^2/2$ & $B$ & $B_{50}$ & $B_5$ & $B_2$ & $U_2$ & $U_5$ & $U_{50}$ & $U$\\ \hline
-0.52 & 0.13520 & 0.219539 & 0.219546 & 0.220319 & 0.224675 & 0.295325 & 0.299681 & 0.300454 & 0.300461\\
+0.52 & 0.13520 & 0.219539 & 0.219547 & 0.220319 & 0.224675 & 0.295325 & 0.299681 & 0.300453 & 0.300461\\
 0.55 & 0.15125 & 0.212118 & 0.212129 & 0.213256 & 0.219449 & 0.330551 & 0.336744 & 0.337871 & 0.337882\\
 0.60 & 0.18000 & 0.214591 & 0.214605 & 0.216020 & 0.223624 & 0.376376 & 0.383980 & 0.385395 & 0.385409\\
 0.65 & 0.21125 & 0.226439 & 0.226455 & 0.228036 & 0.235723 & 0.414277 & 0.421964 & 0.423545 & 0.423561\\
