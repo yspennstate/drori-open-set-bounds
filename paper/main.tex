@@ -1,0 +1,964 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+\begin{document}
+
+\title{Two-point bounds for smooth convex functions on open sets}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\hypersetup{pdftitle={Two-point bounds for smooth convex functions on open sets: the exact envelope and the cost of a
+neighbourhood},pdfauthor={Yitzchak Shmalo}}
+\subjclass[2020]{26B25, 52A41, 90C25, 41A05}
+\keywords{smooth convex functions, open domain, interpolation, performance estimation, co-coercivity}
+
+\begin{abstract}
+For convex functions with Lipschitz gradient on an open convex set, Drori bounded $f(y)$, given $f(x)$ and the two
+gradients, by the values $B_N\le U_N$ of a convex program on $N+1$ points of the segment $[x,y]$, and conjectured
+that the bound is attained on an open set. We find all values of $f(y)$ that occur on some open set: generically an
+open interval $(B,U)$ given by a one-dimensional variational problem. Every value in $[B_N,U_N]$ occurs, so the
+conjecture holds when the open set may depend on $N$, and $U-U_N$ is of exact order $N^{-2}$. If the domain must
+contain the tube of radius $\rho$ about the segment, the largest value drops to $U-c\rho+o(\rho)$ with an explicit
+$c>0$. Hence, for large $N$, $U_N$ is not attained on the domains for which Drori proves it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A differentiable convex function $f$ on a convex set $C\subseteq\R^d$ is \emph{$L$-smooth} if
+$\|\nabla f(z)-\nabla f(z')\|\le L\|z-z'\|$ for all $z,z'\in C$. When $C=\R^d$, the inequality
+\begin{equation}\label{eq:cocoercive}
+\frac1{2L}\|\nabla f(x)-\nabla f(y)\|^2\le f(y)-f(x)-\ip{\nabla f(x)}{y-x}
+\end{equation}
+holds for all $x,y$ (Nesterov's Theorem~2.1.5, stated as Theorem~1.2 in~\cite{Drori}), and values and gradients at two
+points that satisfy it are realized by an $L$-smooth convex function on $\R^d$ (Taylor, Hendrickx and
+Glineur~\cite{THG} characterize interpolable data for this class; see also Section~1 of~\cite{Drori}). Here $\dist(z,S)=\inf_{s\in S}\|z-s\|$. For functions that are $L$-smooth and convex only on an
+open convex set $C$, inequality \eqref{eq:cocoercive} can fail: Drori~\cite{Drori} gives a $1$-smooth convex function
+on a half-plane that violates it (his Proposition~2.1). He also showed that it survives locally: by his Theorem~3.1 it
+holds whenever $\|x-y\|<\dist(y,\R^d\setminus C)$. Applying it to consecutive points
+\[
+x_i=x+\tfrac iN(y-x),\qquad i=0,\dots,N,
+\]
+he obtained the following bounds. For given $x,y,f_x,g_x,g_y$ and $L>0$, let $U_N(x,f_x,g_x,y,g_y)$ be the
+maximum of $f_N$ over $f_0,\dots,f_N\in\R$ and $g_0,\dots,g_N\in\R^d$ subject to
+\begin{equation}\label{eq:drori}
+\begin{aligned}
+\tfrac1{2L}\|g_i-g_{i+1}\|^2&\le f_i-f_{i+1}-\tfrac1N\ip{g_{i+1}}{x-y},\\
+\tfrac1{2L}\|g_i-g_{i+1}\|^2&\le f_{i+1}-f_i-\tfrac1N\ip{g_i}{y-x},
+\end{aligned}
+\qquad 0\le i<N,
+\end{equation}
+and $f_0=f_x$, $g_0=g_x$, $g_N=g_y$; let $B_N$ be the minimum of $f_N$ under the same constraints. Corollary~3.2
+of~\cite{Drori} states: (1) if $f$ is $L$-smooth and convex on an open convex set $C$, $x,y\in C$, and
+\begin{equation}\label{eq:clearance}
+N>\frac{\|y-x\|}{\min\{\dist(x,\R^d\setminus C),\,\dist(y,\R^d\setminus C)\}},
+\end{equation}
+then $B_N\le f(y)\le U_N$ with the data $f_x=f(x)$, $g_x=\nabla f(x)$, $g_y=\nabla f(y)$; (2) every value between
+$B_N$ and $U_N$ is attained by a function that is $L$-smooth and convex on the segment $[x,y]$. Drori then
+conjectured that, when $U_N$ is strictly feasible (some point satisfies all the inequalities~\eqref{eq:drori}
+strictly), the construction of his Appendix~B ``can be extended to an open set
+containing the segment'', so that the bound of Corollary~3.2 is attained by a smooth convex function on an open set.
+
+The question can be read in two ways. In the first, one asks for some open convex set $C$ containing the segment,
+allowed to depend on the data and on $N$, carrying an $L$-smooth convex function with the prescribed data and
+$f(y)=U_N$. In the second, $C$ must belong to the class for which Corollary~3.2(1) proves the bound, that is, it must
+satisfy~\eqref{eq:clearance} for the same $N$. We answer both. Under the first reading the answer is yes, and strict
+feasibility is not needed (Theorem~\ref{thm:finite}). Under the second it is no for every nondegenerate datum once
+$N$ is large (Corollary~\ref{cor:notsharp}). We also show that the particular route proposed in~\cite{Drori}, which
+keeps the gradients of an optimal solution at the nodes, can fail already for $N=2$ (Theorem~\ref{thm:two}).
+
+\subsection{Normalization}
+Subtracting the affine function $z\mapsto f_x+\ip{g_x}{z-x}$, translating $x$ to $0$ and dividing by $L$ changes
+neither convexity nor the constraints~\eqref{eq:drori}, except that $L$ becomes $1$. Throughout the paper we therefore
+work with
+\begin{equation}\label{eq:normal}
+v=y-x\ne0,\qquad h=\frac{g_y-g_x}{L},\qquad f(0)=0,\quad \nabla f(0)=0,\quad \nabla f(v)=h,\quad L=1.
+\end{equation}
+A value $F$ in the normalized problem corresponds to the value $f_x+\ip{g_x}{v}+LF$ in the original one, and $U_N$,
+$B_N$ transform in the same way. We write $|\cdot|$ for the Euclidean norm, $R=|v|/2$, and
+\[
+D=\{q\in\R^d:\ |q|^2\le\ip qv\}=\{q:\ |q-v/2|\le R\},
+\]
+the closed ball with diameter $[0,v]$. Its support function is
+\begin{equation}\label{eq:sigma}
+\sigma(w)=\max_{q\in D}\ip wq=\tfrac12\ip wv+R|w|.
+\end{equation}
+The vector $h$ is \emph{parallel} to $v$ if $h=\alpha v$ for some $\alpha\in\R$; otherwise we write
+$h_\perp=h-\ip he\,e$ with $e=v/|v|$, and $h_\perp\neq0$.
+
+\begin{definition}\label{def:class}
+For an open convex set $\Omega\subseteq\R^d$ containing the segment $[0,v]$, let $\cF(\Omega)=\cF(\Omega;v,h)$ be the
+set of convex $1$-smooth functions $f:\Omega\to\R$ with $f(0)=0$, $\nabla f(0)=0$ and $\nabla f(v)=h$. The
+\emph{open-domain value set} is
+\[
+\cV(v,h)=\{f(v):\ f\in\cF(\Omega;v,h)\text{ for some open convex }\Omega\supseteq[0,v]\}.
+\]
+\end{definition}
+
+\subsection{Results}
+For $\lambda\in\R^d$ put $P_\lambda(t)=(1-t)v-\lambda$ and
+\begin{equation}\label{eq:Phi}
+\Phi(\lambda)=\ip\lambda h+\int_0^1\sigma\bigl(P_\lambda(t)\bigr)\,dt .
+\end{equation}
+
+\begin{theorem}[open-domain values]\label{thm:envelope}
+Let $v\ne0$ and $h\in\R^d$. Then $\cV(v,h)\neq\emptyset$ if and only if $h\in D$, and:
+\begin{enumerate}
+\item[(a)] if $h\in\intr D$ and $h$ is not parallel to $v$, then $\Phi$ has a unique minimizer, and
+\[
+\cV(v,h)=(B,U),\qquad U=\min_{\lambda\in\R^d}\Phi(\lambda),\qquad B=\ip vh-U,
+\]
+with $B<\tfrac12\ip vh<U$;
+\item[(b)] if $h=\alpha v$ with $0\le\alpha\le1$, then
+$\cV(v,h)=\bigl[\tfrac12\alpha^2|v|^2,\ (\alpha-\tfrac12\alpha^2)|v|^2\bigr]$;
+\item[(c)] if $h\in\partial D$ and $h$ is not parallel to $v$, then $\cV(v,h)=\{\tfrac12\ip vh\}$.
+\end{enumerate}
+In cases (b) and (c) every value is attained by a function defined on all of $\R^d$.
+\end{theorem}
+
+In case (a) neither endpoint is attained on any open set. Note that $h\in D$ and $h$ parallel to $v$ means
+$h=\alpha v$ with $0\le\alpha\le1$, so the three cases cover $D$.
+
+\begin{theorem}[the finite bounds]\label{thm:finite}
+Let $h\in D$ and $N\ge1$. The program defining $U_N$ and $B_N$ is feasible, and it is strictly feasible if and only if
+$h\in\intr D$. Every value in $[B_N,U_N]$ belongs to $\cV(v,h)$. If $h\in\intr D$ is not parallel to $v$, then
+\[
+B<B_N\le U_N<U ;
+\]
+in the cases (b) and (c) of Theorem~\ref{thm:envelope}, $B_N$ and $U_N$ are the endpoints of $\cV(v,h)$ for every $N$.
+\end{theorem}
+
+In the original variables: for every $N\ge1$ and all data for which $U_N$ is feasible, there is an open convex set
+$C\supseteq[x,y]$ and an $L$-smooth convex function $f$ on $C$ with $f(x)=f_x$, $\nabla f(x)=g_x$, $\nabla f(y)=g_y$
+and $f(y)=U_N$, and the same holds for $B_N$ and for every value in between. This settles the first reading of the
+conjecture.
+
+\begin{theorem}[a two-step example]\label{thm:two}
+Let $d=2$, $v=(1,0)$, $h=(\tfrac12,\tfrac25)$ and $N=2$. The program $U_2$ is strictly feasible, $U_2=\tfrac{13}{40}$,
+and every optimal solution has midpoint gradient $g_1=(\tfrac25,\tfrac15)$. No function in $\cF(\Omega;v,h)$, for any
+open convex $\Omega\supseteq[0,v]$, satisfies $\nabla f(v/2)=(\tfrac25,\tfrac15)$. Consequently $f(v)<U_2$ for every
+$f\in\cF(\Omega;v,h)$ whenever $\dist(0,\R^2\setminus\Omega)$ and $\dist(v,\R^2\setminus\Omega)$ both exceed $\tfrac12$.
+\end{theorem}
+
+The construction in Appendix~B of~\cite{Drori} starts from an optimal solution of $U_N$ and produces a function on the
+segment whose gradient at each node $x_i$ is the optimal $g_i$. Theorem~\ref{thm:two} shows that for these data no
+function that is convex and $1$-smooth on an open set has that gradient at the midpoint, so this construction cannot
+be extended to an open set while keeping its nodal gradients.
+
+\begin{theorem}[rate]\label{thm:rate}
+Let $h\in\intr D$ be not parallel to $v$, let $\lambda_*$ be the minimizer of $\Phi$, $P=P_{\lambda_*}$ and
+$n(t)=P(t)/|P(t)|$. Then
+\[
+U-U_N=B_N-B=\frac{\kappa}{N^2}+O(N^{-4}),\qquad \kappa=\frac R{24}\,\ip{v}{n(0)-n(1)}>0 .
+\]
+\end{theorem}
+
+For $\rho>0$ let $T_\rho=\{z\in\R^d:\dist(z,[0,v])<\rho\}$ be the open tube of radius $\rho$ about the segment, and
+\[
+U(\rho)=\sup\{f(v):\ f\in\cF(T_\rho;v,h)\}.
+\]
+
+\begin{theorem}[the cost of a tube]\label{thm:tube}
+Let $h\in\intr D$ be not parallel to $v$. Then, as $\rho\to0$,
+\[
+U(\rho)=U-|h_\perp|\,\rho+o(\rho).
+\]
+By symmetry the infimum of $f(v)$ over $\cF(T_\rho;v,h)$ is $B+|h_\perp|\rho+o(\rho)$.
+\end{theorem}
+
+In the original variables the loss in the value of $f(y)$ is $\|(g_y-g_x)_\perp\|\rho+o(\rho)$, where the subscript
+denotes the component orthogonal to $y-x$. If both endpoints of the segment are at distance more than $\rho$ from the
+complement of a convex set $\Omega$, then $\Omega$ contains the open balls of radius $\rho$ about $x$ and $y$, hence
+their convex hull, which is $T_\rho$. Condition~\eqref{eq:clearance} is of this form with $\rho=|v|/N$, so
+Theorems~\ref{thm:rate} and~\ref{thm:tube} give the following.
+
+\begin{corollary}\label{cor:notsharp}
+Let $h\in\intr D$ be not parallel to $v$. There is $N_0$, depending on $v$ and $h$, such that for every $N\ge N_0$
+\[
+\sup\{f(v):\ f\in\cF(\Omega;v,h),\ \Omega \text{ satisfies~\eqref{eq:clearance}}\}
+\le U(|v|/N)=U-\frac{|h_\perp|\,|v|}{N}+o(N^{-1})<U_N .
+\]
+In particular, for $N\ge N_0$ the bound $U_N$ of Corollary~3.2(1) of~\cite{Drori} is not attained, and not
+approached, by functions on domains satisfying its hypothesis.
+\end{corollary}
+
+The same holds for the weaker hypothesis of Corollary~g.2 of~\cite{RHT}, condition~\eqref{eq:clearance} with $N$
+replaced by $2N$: such domains contain $T_{|v|/(2N)}$, and the proof of Corollary~\ref{cor:notsharp} gives the bound
+$U-|h_\perp|\,|v|/(2N)+o(N^{-1})$, still below $U_N$ for large $N$.
+
+The proofs give no value of $N_0$. The degenerate data of Theorem~\ref{thm:envelope}(b),(c) behave differently: there
+$U_N$ is attained on $\R^d$ for every $N$.
+
+\subsection{The idea}
+Follow the gradient along the segment, $g(t)=\nabla f(tv)$ for $0\le t\le1$. Its velocity $g'(t)$ always lies in the
+ball $D$: this is the local inequality of Drori applied to two nearby points of the segment. The gradient must travel
+from $0$ to $h$, so the velocity has mean $h$, and the value $f(v)=\int_0^1\ip{g(t)}v\,dt$ is larger when the gradient
+moves early. Maximizing $f(v)$ is therefore a problem about how fast the gradient may move, and the best schedule rides
+on the boundary sphere of $D$, turning steadily; $U$ is its value. Conversely, any schedule that stays inside $D$ is
+the gradient trace of a function on a thin neighbourhood of the segment, obtained by adding a suitable quadratic in
+the transverse directions. This gives Theorems~\ref{thm:envelope} and~\ref{thm:finite}, since a chain of $N$ steps
+is a schedule that is constant on each step.
+
+The neighbourhood has to be thin. On a parallel segment at distance $y$ the gradient obeys the same constraint, and
+the second derivatives across the segment are forced by the extremal schedule: a velocity on the boundary of $D$
+leaves the Hessian no freedom in the transverse direction. Moving off the axis therefore costs value at a rate
+proportional to $y$, and the rate turns out to be $|h_\perp|$ (Theorem~\ref{thm:tube}). A chain of $N$ steps loses
+only order $N^{-2}$, while Drori's clearance condition asks for a tube of radius $|v|/N$, which costs order $N^{-1}$;
+this is Corollary~\ref{cor:notsharp}.
+
+\subsection{Related work}
+Drori~\cite{Drori} gives the analytic bounds
+$\ip hv^2/(2|v|^2)\le f(v)\le\ip hv-\ip hv^2/(2|v|^2)$ (his Theorem~3.2, normalized; the upper bound follows by
+exchanging the two points) and computes $B_N$, $U_N$
+numerically for several $N$ (his Figure~3); Section~\ref{sec:numbers} compares these with $B$ and $U$. Rubbens,
+Hendrickx and Taylor~\cite{RHT} give a constructive method for strengthening algebraic descriptions of function
+classes. For smooth convex functions on an open convex set $C$ they show that~\eqref{eq:cocoercive} holds whenever
+$\|x-y\|<2\dist(y,\R^d\setminus C)$ (their Proposition~g.1), twice the distance allowed by Theorem~3.1
+of~\cite{Drori}, and deduce the bounds $B_N\le f(y)\le U_N$ under condition~\eqref{eq:clearance} with $N$ replaced
+by $2N$ (their Corollary~g.2). Rubbens and Hendrickx~\cite{RH} and Rubbens, Bousselmi, Colla and
+Hendrickx~\cite{RBCH} study interpolation constraints for performance estimation and cite~\cite{Drori} for the
+open-domain class. On an open convex set the gradient of a convex $L$-smooth function still satisfies
+$\ip{\nabla f(x)-\nabla f(y)}{x-y}\ge\frac1L\|\nabla f(x)-\nabla f(y)\|^2$ for all $x,y$: this is the
+Baillon--Haddad theorem, proved on open convex subsets of Hilbert spaces by P\'erez-Aros and Vilches~\cite{PAV}, with
+a short proof by Wachsmuth and Wachsmuth~\cite{WW}. It is the inequality~\eqref{eq:cocoercive}, which also involves
+function values, that can fail. None of these papers determines the open-domain value set or addresses the
+conjecture.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} gives the local inequality, the gradient trace along the segment and a construction of
+functions on a neighbourhood of the segment. Section~\ref{sec:envelope} proves Theorem~\ref{thm:envelope},
+Section~\ref{sec:finite} Theorem~\ref{thm:finite}, Section~\ref{sec:two} Theorem~\ref{thm:two},
+Section~\ref{sec:rate} Theorem~\ref{thm:rate} and Section~\ref{sec:tube} Theorem~\ref{thm:tube}.
+Section~\ref{sec:numbers} gives numerical values, and Section~\ref{sec:open} lists open questions. A table of symbols
+is at the end.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this section $\Omega$ is an open convex set containing $[0,v]$, and
+$d_\Omega=\dist([0,v],\R^d\setminus\Omega)$, which is positive (and $+\infty$ when $\Omega=\R^d$) because the
+segment is compact.
+
+\begin{lemma}[local inequality, {\cite[Theorem~3.1]{Drori}}]\label{lem:local}
+Let $f$ be convex and $1$-smooth on $\Omega$, and let $a,b\in\Omega$ with $|a-b|<\dist(b,\R^d\setminus\Omega)$. Then
+\[
+\tfrac12|\nabla f(a)-\nabla f(b)|^2\le f(b)-f(a)-\ip{\nabla f(a)}{b-a}.
+\]
+\end{lemma}
+
+Drori states the lemma for $\Omega\neq\R^d$; for $\Omega=\R^d$ it is~\eqref{eq:cocoercive}. For $a,b\in[0,v]$ the
+hypothesis holds as soon as $|a-b|<d_\Omega$. Applying the lemma to $(a,b)$ and to $(b,a)$ and adding gives
+\begin{equation}\label{eq:twosided}
+|\nabla f(b)-\nabla f(a)|^2\le\ip{\nabla f(b)-\nabla f(a)}{b-a}.
+\end{equation}
+
+\begin{lemma}[gradient trace]\label{lem:trace}
+Let $f\in\cF(\Omega;v,h)$ and $g(t)=\nabla f(tv)$ for $t\in[0,1]$. Then $g$ is Lipschitz, its derivative $q=g'$
+exists almost everywhere, and
+\begin{equation}\label{eq:trace}
+q(t)\in D\ \text{ for almost every }t,\qquad \int_0^1q(t)\,dt=h,\qquad f(v)=\int_0^1(1-t)\ip{q(t)}v\,dt .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\nabla f$ is $1$-Lipschitz, $|g(t)-g(s)|\le|v||t-s|$, so $g$ is differentiable almost everywhere and is the
+integral of its derivative. Let $s\ne t$ with $|t-s||v|<d_\Omega$ and $w=(g(t)-g(s))/(t-s)$. By
+\eqref{eq:twosided} with $a=sv$, $b=tv$ we get $(t-s)^2|w|^2\le(t-s)^2\ip wv$, that is, $w\in D$. Since $D$ is closed,
+the limit $q(t)$ lies in $D$ wherever it exists. Next $\int_0^1q=g(1)-g(0)=h$. Finally $t\mapsto f(tv)$ has the
+continuous derivative $\ip{g(t)}v$, so by Fubini
+\[
+f(v)=\int_0^1\ip{g(t)}v\,dt=\int_0^1\int_0^t\ip{q(s)}v\,ds\,dt=\int_0^1(1-s)\ip{q(s)}v\,ds. \qedhere
+\]
+\end{proof}
+
+We call $q$ the \emph{velocity} of $f$ along the segment. The next lemma is a converse.
+
+\begin{lemma}[functions from interior velocities]\label{lem:build}
+Let $q$ be a $C^2$ map from an open interval containing $[0,1]$ to $\R^d$ with $q(t)\in\intr D$ for $t\in[0,1]$. Then
+there are an open convex set $\Omega\supseteq[0,v]$ and a $C^2$ function $f\in\cF\bigl(\Omega;v,\int_0^1q\bigr)$
+with $\nabla f(tv)=\int_0^tq$ for $t\in[0,1]$ and $f(v)=\int_0^1(1-t)\ip{q(t)}v\,dt$.
+\end{lemma}
+
+\begin{proof}
+Since $\intr D$ is open, after shrinking the interval we may assume $q(t)\in\intr D$ on all of it. Let $\ell=|v|$,
+$e=v/\ell$, and write points of $\R^d$ as $z=se+y$ with $s\in\R$ and $y\perp e$. Put $G(s)=\int_0^{s/\ell}q$ for $s$
+in the rescaled interval, so that $G'(s)=q(s/\ell)/\ell$. The condition $|q|^2<\ip qv$ becomes $|G'|^2<\ip{G'}e$. Write
+$G'(s)=\alpha(s)e+\beta(s)$ with $\beta(s)\perp e$; then $|\beta|^2<\alpha(1-\alpha)$, and in particular
+$0<\alpha<1$. On the orthogonal complement $e^\perp$ let $I_\perp$ be the identity and define the symmetric operator
+\[
+S(s)=\frac12\Bigl(\frac{\beta\beta^{\top}}{\alpha}+I_\perp-\frac{\beta\beta^{\top}}{1-\alpha}\Bigr).
+\]
+Set
+\[
+f(se+y)=\int_0^s\ip{G(r)}e\,dr+\ip{G(s)}y+\tfrac12\ip{S(s)y}y .
+\]
+Since $q$ is $C^2$, $G$ is $C^3$ and $\alpha$, $\beta$, $S$ are $C^2$, so $f$ is $C^2$. At $y=0$ the partial
+derivatives are $\partial_sf=\ip{G(s)}e$ and $\nabla_yf=G(s)-\ip{G(s)}e\,e$, so $\nabla f(se)=G(s)$. At $y=0$ the
+Hessian, in the decomposition $\R e\oplus e^\perp$, is
+\[
+H(s)=\begin{pmatrix}\alpha&\beta^{\top}\\ \beta&S\end{pmatrix}.
+\]
+By Schur complements $H>0$ if and only if $\alpha>0$ and $S-\beta\beta^\top/\alpha>0$, and $I-H>0$ if and only if
+$1-\alpha>0$ and $I_\perp-S-\beta\beta^\top/(1-\alpha)>0$. A direct computation gives
+\[
+S-\frac{\beta\beta^\top}{\alpha}=I_\perp-S-\frac{\beta\beta^\top}{1-\alpha}
+=\frac12\Bigl(I_\perp-\frac{\beta\beta^\top}{\alpha(1-\alpha)}\Bigr),
+\]
+which is positive definite because $|\beta|^2<\alpha(1-\alpha)$. Hence $0<H(s)<I$ for every $s$ in a compact interval
+$[-\varepsilon,\ell+\varepsilon]$ inside the rescaled interval. By continuity of $\nabla^2f$ and compactness there is
+$r>0$ such that $0\le\nabla^2f\le I$ on the open convex cylinder
+$\Omega=\{se+y:\ -\varepsilon<s<\ell+\varepsilon,\ |y|<r\}$. On a convex set this implies that $f$ is convex and that
+$\nabla f(z')-\nabla f(z)=\int_0^1\nabla^2f(z+\tau(z'-z))(z'-z)\,d\tau$ has norm at most $|z'-z|$. Finally $f(0)=0$,
+$\nabla f(0)=G(0)=0$, $\nabla f(v)=G(\ell)=\int_0^1q$, and
+$f(v)=\int_0^\ell\ip{G(r)}e\,dr=\int_0^1\ip{\nabla f(tv)}v\,dt=\int_0^1(1-t)\ip{q(t)}v\,dt$.
+\end{proof}
+
+Two symmetries will be used. If $f\in\cF(\Omega;v,h)$, then
+\begin{equation}\label{eq:reverse}
+\tilde f(z)=f(v-z)-f(v)+\ip hz
+\end{equation}
+belongs to $\cF(v-\Omega;v,h)$ and $\tilde f(v)=\ip vh-f(v)$; its velocity is $\tilde q(t)=q(1-t)$. And for a
+chain $(f_i,g_i)$ feasible for~\eqref{eq:drori}, the reversed chain
+$\tilde f_i=f_{N-i}-f_N+\tfrac iN\ip hv$, $\tilde g_i=h-g_{N-i}$ is feasible as well (the two inequalities
+in~\eqref{eq:drori} are exchanged), with $\tilde f_N=\ip vh-f_N$. In particular
+\begin{equation}\label{eq:BNUN}
+B_N=\ip vh-U_N .
+\end{equation}
+
+\section{The open-domain value set}\label{sec:envelope}
+
+By Lemma~\ref{lem:trace}, every $f(v)$ with $f\in\cF(\Omega;v,h)$ lies in the set of \emph{velocity values}
+\[
+\cW(v,h)=\Bigl\{\int_0^1(1-t)\ip{q(t)}v\,dt:\ q\in L^\infty([0,1];\R^d),\ q(t)\in D\text{ a.e.},\ \int_0^1q=h\Bigr\}.
+\]
+The set $\cW(v,h)$ is convex, and it is empty unless $h\in D$, because $D$ is closed and convex. Since
+$(1-t)v=P_\lambda(t)+\lambda$, every $q$ in this set satisfies
+\begin{equation}\label{eq:weakdual}
+\int_0^1(1-t)\ip qv\,dt=\ip\lambda h+\int_0^1\ip{P_\lambda(t)}{q(t)}\,dt\le\Phi(\lambda)\qquad(\lambda\in\R^d),
+\end{equation}
+with equality if and only if $\ip{P_\lambda(t)}{q(t)}=\sigma(P_\lambda(t))$ for almost every $t$. For $w\ne0$ the
+maximum in~\eqref{eq:sigma} is attained only at $q=v/2+Rw/|w|$.
+
+\begin{proposition}\label{prop:dual}
+Let $h\in\intr D$ be not parallel to $v$. Then $\Phi$ attains its minimum at exactly one point $\lambda_*$; the
+vector $\lambda_*$ is not parallel to $v$, so $P=P_{\lambda_*}$ has no zero on $\R$; and with $n=P/|P|$ the
+velocity
+\begin{equation}\label{eq:qplus}
+q_+(t)=\frac v2+R\,n(t)
+\end{equation}
+satisfies $\int_0^1q_+=h$. It is real analytic on $\R$, lies on $\partial D$, and is not constant on any interval.
+Moreover $\max\cW(v,h)=U=\min\Phi$, attained only by $q=q_+$ almost everywhere, and $\min\cW(v,h)=B=\ip vh-U$,
+attained only by $q_-(t)=q_+(1-t)$. Finally $\cW(v,h)=[B,U]$ and $B<\frac12\ip vh<U$.
+\end{proposition}
+
+\begin{proof}
+\emph{Existence.} The function $\sigma$ is convex and $|v|$-Lipschitz, so $\Phi$ is convex and finite, and
+$|\sigma(P_\lambda(t))-\sigma(-\lambda)|\le|v|^2$. Let $r=\dist(h,\partial D)>0$. Since $D$ contains the ball of radius
+$r$ about $h$, $\sigma(w)\ge\ip wh+r|w|$, so
+$\Phi(\lambda)\ge\ip\lambda h+\sigma(-\lambda)-|v|^2\ge r|\lambda|-|v|^2$. Hence $\Phi$ is coercive and has a minimizer
+$\lambda_*$.
+
+\emph{Stationarity.} For fixed $\lambda$, $P_\lambda(t)=0$ for at most one $t$, and $\sigma$ is differentiable off
+$0$ with $\nabla\sigma(w)=v/2+Rw/|w|$. For any $u\in\R^d$ the difference quotients
+$\varepsilon^{-1}[\sigma(P_\lambda(t)-\varepsilon u)-\sigma(P_\lambda(t))]$ are bounded by $|v||u|$ and converge for
+almost every $t$, so by dominated convergence $\Phi$ is differentiable with
+$\nabla\Phi(\lambda)=h-\int_0^1\nabla\sigma(P_\lambda(t))\,dt$. At $\lambda_*$ this vanishes, which is $\int q_+=h$
+for $q_+(t)=\nabla\sigma(P(t))$.
+
+\emph{Shape.} If $\lambda_*=\gamma v$ for some $\gamma\in\R$, then $P(t)$ is a multiple of $v$ for every $t$, so
+$q_+(t)\in\{0,v\}$ wherever it is defined and $\int q_+$ is parallel to $v$, a contradiction. Hence $P(t)$, which
+lies on the line $\{(1-t)v-\lambda_*\}$ not through $0$, never vanishes, $n$ and $q_+$ are real analytic on $\R$,
+and $|q_+-v/2|=R$. The direction $n(t)$ is strictly monotone in angle along this line, so $q_+$ is not constant on any
+interval.
+
+\emph{Extremality and uniqueness.} By~\eqref{eq:weakdual}, every velocity value is at most $\Phi(\lambda_*)$, with
+equality exactly when $q(t)=v/2+Rn(t)=q_+(t)$ for almost every $t$. Since $q_+$ has mean $h$, it attains the bound, so
+$\max\cW=U=\min\Phi$. If $\lambda'$ is another minimizer, the same argument shows $q_+$ equals
+$v/2+RP_{\lambda'}/|P_{\lambda'}|$ almost everywhere, so $\lambda'$ lies on the line through $(1-t)v$ in the direction
+$n(t)$ for almost every $t$; two such lines for different $t$ meet only at $\lambda_*$, so $\lambda'=\lambda_*$.
+
+\emph{The minimum.} The map $q\mapsto q(1-\cdot)$ preserves the constraints and sends the value $F$ to
+$\ip vh-F$, since $\int_0^1(1-t)\ip{q(1-t)}v\,dt=\int_0^1t\ip{q(t)}v\,dt$. Hence $\min\cW=\ip vh-U=B$, attained only by
+$q_-$.
+
+\emph{The interval.} The constant velocity $q\equiv h$ is admissible with value $\frac12\ip vh$; it is not equal to
+$q_+$ almost everywhere, so $\frac12\ip vh<U$, and by symmetry $B<\frac12\ip vh$. Since $\cW$ is convex and contains
+$B$ and $U$, $\cW=[B,U]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:envelope}]
+If $\cV(v,h)\ne\emptyset$ then $h\in D$ by Lemma~\ref{lem:trace}. The three cases cover $D$.
+
+(a) By Lemma~\ref{lem:trace} and Proposition~\ref{prop:dual}, $\cV\subseteq[B,U]$. Let $F\in(B,U)$. For
+$\varepsilon\in(0,1)$ the velocities $q_{\pm,\varepsilon}=(1-\varepsilon)q_\pm+\varepsilon h$ have mean $h$ and
+values $(1-\varepsilon)U+\frac\varepsilon2\ip vh$ and $(1-\varepsilon)B+\frac\varepsilon2\ip vh$. Choose
+$\varepsilon$ so small that these values lie on either side of $F$, and then $\theta\in[0,1]$ so that
+$q=\theta q_{+,\varepsilon}+(1-\theta)q_{-,\varepsilon}$ has value $F$. This $q$ is real analytic, has mean $h$, and
+takes values in $\intr D$, because each value is a convex combination of points of $D$ in which the interior point $h$
+has weight $\varepsilon$. Lemma~\ref{lem:build} gives $f\in\cF(\Omega;v,h)$ with $f(v)=F$. Hence $(B,U)\subseteq\cV$.
+
+It remains to show $U\notin\cV$; then $B\notin\cV$ follows from~\eqref{eq:reverse}. Suppose
+$f\in\cF(\Omega;v,h)$ and $f(v)=U$. Choose $N$ with $|v|/N<d_\Omega$. By Lemma~\ref{lem:local}, the values and
+gradients of $f$ at the points $iv/N$ satisfy~\eqref{eq:drori}, so $U\le U_N$. This contradicts $U_N<U$, which is
+proved in Section~\ref{sec:finite} (Lemma~\ref{lem:chain} and the proof of Theorem~\ref{thm:finite}) without using
+this paragraph.
+
+(b) Let $h=\alpha v$. For $q\in D$ the number $\tau=\ip qv/|v|^2$ satisfies $0\le\tau\le1$, because
+$\ip qv^2/|v|^2\le|q|^2\le\ip qv$. If $q$ is an admissible velocity, then $\tau(t)=\ip{q(t)}v/|v|^2$ takes values in
+$[0,1]$, $\int_0^1\tau=\alpha$, and the value is $|v|^2\int_0^1(1-t)\tau(t)\,dt$. Since $1-t$ is decreasing, this
+integral is largest when $\tau=1$ on $[0,\alpha]$ and $0$ after, and smallest when $\tau=1$ on $[1-\alpha,1]$ and
+$0$ before; the extreme values are $(\alpha-\frac12\alpha^2)|v|^2$ and $\frac12\alpha^2|v|^2$. Both are attained on
+$\R^d$: with $\ell=|v|$, $e=v/\ell$ and
+\[
+\psi_+'(s)=\min\{\max\{s,0\},\alpha\ell\},\qquad \psi_-'(s)=\min\{\max\{s-(1-\alpha)\ell,0\},\alpha\ell\},
+\]
+$\psi_\pm(0)=0$, the functions $f_\pm(z)=\psi_\pm(\ip ze)$ are convex, have gradients $\psi_\pm'(\ip ze)e$, which are
+$1$-Lipschitz, satisfy $f_\pm(0)=0$, $\nabla f_\pm(0)=0$, $\nabla f_\pm(v)=\alpha\ell e=h$, and
+$f_+(v)=(\alpha-\frac12\alpha^2)\ell^2$, $f_-(v)=\frac12\alpha^2\ell^2$. Their convex combinations fill the interval.
+
+(c) Here $|h-v/2|=R$ and $h\notin\{0,v\}$. For $q\in D$, $\ip{h-v/2}{q-v/2}\le R^2$ with equality only at $q=h$. If
+$q$ is admissible, integrating gives $\int_0^1\ip{h-v/2}{q-v/2}=R^2$, so $q=h$ almost everywhere and the value is
+$\frac12\ip vh$. Since $\ip vh=|h|^2$, the function $f(z)=\ip zh^2/(2|h|^2)$ has $\nabla f(z)=\ip zh\,h/|h|^2$,
+Hessian $hh^\top/|h|^2$ between $0$ and $I$, $\nabla f(v)=h$ and $f(v)=\frac12\ip vh$.
+\end{proof}
+
+\section{Finite chains}\label{sec:finite}
+
+In the normalized variables~\eqref{eq:normal}, write $\Delta=1/N$, $u=\Delta v$ and $d_i=g_{i+1}-g_i$. The
+constraints~\eqref{eq:drori} become
+\begin{equation}\label{eq:chain}
+\ip{g_i}u+\tfrac12|d_i|^2\ \le\ f_{i+1}-f_i\ \le\ \ip{g_{i+1}}u-\tfrac12|d_i|^2,\qquad 0\le i<N,
+\end{equation}
+with $f_0=0$, $g_0=0$, $g_N=h$. A \emph{chain} is a feasible point $(f_i,g_i)_{i=0}^N$. The two sides
+of~\eqref{eq:chain} are compatible if and only if $|d_i|^2\le\ip{d_i}u$, that is, $Nd_i\in D$.
+
+\begin{lemma}\label{lem:chain}
+Let $h\in D$.
+\begin{enumerate}
+\item[(i)] Chains exist, and the set of chains is compact, so $U_N$ and $B_N$ are attained.
+\item[(ii)] A chain with all inequalities in~\eqref{eq:chain} strict exists if and only if $h\in\intr D$.
+\item[(iii)] For every chain there is a piecewise constant velocity $q$ with values in $D$ and mean $h$ whose
+gradient path $g(t)=\int_0^tq$ satisfies $g(i\Delta)=g_i$ and whose values $\int_0^{i\Delta}\ip{g(t)}v\,dt$ equal
+$f_i$ for every $i$. In particular $f_N\in\cW(v,h)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The constant-velocity chain $g_i=i\Delta h$ has $Nd_i=h\in D$, so $f_{i+1}-f_i$ can be chosen
+in~\eqref{eq:chain}. In any chain $Nd_i\in D$, so the $g_i$ are bounded, and then the increments $f_{i+1}-f_i$ are
+bounded by~\eqref{eq:chain}; the set of chains is closed, hence compact.
+
+(ii) If $h\in\intr D$, the constant-velocity chain has $\ip{d_i}u-|d_i|^2=\Delta^2(\ip hv-|h|^2)>0$, so choosing each
+increment at the midpoint of its interval makes every inequality strict. Conversely, strict inequalities give
+$|d_i|^2<\ip{d_i}u$, so $Nd_i\in\intr D$ for every $i$, and $h=\frac1N\sum_iNd_i$ is in $\intr D$.
+
+(iii) Treat each interval $[i\Delta,(i+1)\Delta]$ separately. If $d_i=0$, then~\eqref{eq:chain} forces
+$f_{i+1}-f_i=\ip{g_i}u$, and the velocity $0$ on the interval gives exactly this increment. If $d_i\neq0$, then
+$\ip{d_i}v>0$ and $s=|d_i|^2/\ip{d_i}v\in(0,\Delta]$. For $\tau\in[0,\Delta-s]$ let the velocity be $d_i/s$ on
+$[i\Delta+\tau,i\Delta+\tau+s]$ and $0$ elsewhere on the interval. Since $|d_i/s|^2=\ip{d_i/s}v$, this velocity lies on
+$\partial D$; the gradient moves from $g_i$ to $g_{i+1}$, and the value increment is
+\[
+\Delta\ip{g_i}v+\tfrac s2\ip{d_i}v+(\Delta-\tau-s)\ip{d_i}v
+=\ip{g_i}u+\tfrac12|d_i|^2+(\Delta-\tau-s)\ip{d_i}v .
+\]
+At $\tau=\Delta-s$ this is the left side of~\eqref{eq:chain}, at $\tau=0$ it is
+$\ip{g_i}u+\Delta\ip{d_i}v-\frac12|d_i|^2$, the right side, and it is continuous in $\tau$. Choose $\tau$ to match
+$f_{i+1}-f_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Feasibility and strict feasibility are Lemma~\ref{lem:chain}(i),(ii).
+
+Let $h\in\intr D$ be not parallel to $v$. Take an optimal chain for $U_N$ and the velocity $q$ of
+Lemma~\ref{lem:chain}(iii). Then $U_N\in\cW(v,h)$, so $U_N\le U$, with equality only if $q=q_+$ almost everywhere. A
+piecewise constant function equal almost everywhere to the continuous $q_+$ would make $q_+$ constant on an interval,
+which Proposition~\ref{prop:dual} excludes. So $U_N<U$, and $B_N>B$ follows from~\eqref{eq:BNUN} and $B=\ip vh-U$.
+Since $B_N\le U_N$, the interval $[B_N,U_N]$ lies in $(B,U)=\cV(v,h)$.
+
+In case (b) or (c) of Theorem~\ref{thm:envelope}, every value $F\in\cV(v,h)$ is attained by a function on $\R^d$, to
+which Lemma~\ref{lem:local} applies for all pairs of points; its values and gradients at the nodes form a chain, so
+$B_N\le F\le U_N$. Conversely $B_N,U_N\in\cW(v,h)$ by Lemma~\ref{lem:chain}(iii), and in these cases the proof of
+Theorem~\ref{thm:envelope} shows $\cW(v,h)=\cV(v,h)$. Hence $[B_N,U_N]=\cV(v,h)$.
+\end{proof}
+
+\section{The two-step example}\label{sec:two}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Here $D$ is the disc $|q-(\frac12,0)|\le\frac12$ and $|h|^2=\frac{41}{100}<\frac12=\ip hv$, so $h\in\intr D$ and
+the program is strictly feasible by Theorem~\ref{thm:finite}.
+
+\emph{The optimal chains.} With $N=2$, write $q_0=2d_0$ and $q_1=2d_1$ for the average velocities on the two halves,
+so $g_1=q_0/2$, $q_0+q_1=2h$ and $q_0,q_1\in D$. For fixed $q_0$, the value $f_2$ is largest when both increments
+in~\eqref{eq:chain} take their upper values, and this choice is compatible with the lower constraints because
+$q_0,q_1\in D$. Thus
+\[
+U_2=\max_{q_0}\Bigl(\tfrac14\ip{q_0}v-\tfrac18|q_0|^2+\tfrac12\ip hv-\tfrac18|2h-q_0|^2\Bigr)
+=\text{const}-\tfrac14\Bigl|q_0-\bigl(h+\tfrac v2\bigr)\Bigr|^2,
+\]
+the maximum taken over $q_0\in D\cap(2h-D)$. So $q_0$ is the nearest point of the lens $D\cap(2h-D)$ to
+$h+v/2=(1,\frac25)$. The lens is the intersection of the discs of radius $\frac12$ about $(\frac12,0)$ and
+$(\frac12,\frac45)$; it and the target point are symmetric under the reflection in the line $\{q_2=\frac25\}$, so
+the unique nearest point lies on that line, where the lens is the segment from $(\frac15,\frac25)$ to
+$(\frac45,\frac25)$. Hence
+\[
+q_0=\bigl(\tfrac45,\tfrac25\bigr),\qquad q_1=\bigl(\tfrac15,\tfrac25\bigr),\qquad g_1=\bigl(\tfrac25,\tfrac15\bigr),
+\]
+and substitution gives $U_2=\frac{13}{40}$. Both $q_0$ and $q_1$ satisfy $|q_j|^2=\ip{q_j}v$, so they lie on
+$\partial D$.
+
+\emph{No function has this midpoint gradient.} Suppose $f\in\cF(\Omega;v,h)$ has $\nabla f(v/2)=g_1$, and let $q$
+be its velocity (Lemma~\ref{lem:trace}). Then $q\in D$ almost everywhere, $2\int_0^{1/2}q=q_0$ and
+$2\int_{1/2}^1q=q_1$. Every point of $\partial D$ is an exposed point of $D$, so the argument of
+Theorem~\ref{thm:envelope}(c) gives $q=q_0$ almost everywhere on $[0,\frac12]$ and $q=q_1$ on $[\frac12,1]$. Let
+$0<\delta<\frac12$ with $2\delta|v|<d_\Omega$, and $a=(\frac12-\delta)v$, $b=(\frac12+\delta)v$. Then
+$\nabla f(b)-\nabla f(a)=\delta(q_0+q_1)$ and
+\[
+f(b)-f(a)-\ip{\nabla f(a)}{b-a}=\int_0^\delta\! s\ip{q_0}v\,ds+\int_0^\delta\!\bigl(\delta\ip{q_0}v+s\ip{q_1}v\bigr)ds
+=\tfrac{\delta^2}2\ip{3q_0+q_1}v .
+\]
+Lemma~\ref{lem:local} applied to $(b,a)$, after subtracting the affine function with gradient $\nabla f(a)$, requires
+this to be at most $\ip{\delta(q_0+q_1)}{2\delta v}-\frac12\delta^2|q_0+q_1|^2$. Using $|q_j|^2=\ip{q_j}v$, the
+difference between the two sides is
+\[
+\tfrac{\delta^2}2\ip{3q_0+q_1}v-2\delta^2\ip{q_0+q_1}v+\tfrac{\delta^2}2|q_0+q_1|^2=\delta^2\ip{q_0-v}{q_1}
+=\tfrac3{25}\,\delta^2>0,
+\]
+a contradiction.
+
+\emph{The last assertion.} If both endpoints are at distance more than $\frac12=|v|/2$ from $\R^2\setminus\Omega$,
+then~\eqref{eq:clearance} holds with $N=2$, and the values and gradients of $f$ at $0,v/2,v$ form a chain. If
+$f(v)=U_2$, the chain is optimal, so $\nabla f(v/2)=g_1$, which was just excluded.
+\end{proof}
+
+By Theorem~\ref{thm:finite}, $U_2$ is still attained by some $f\in\cF(\Omega;v,h)$; by Theorem~\ref{thm:two}, the
+domain of any such $f$ fails~\eqref{eq:clearance} for $N=2$, and its gradient at $v/2$ differs from $g_1$.
+
+\section{The rate of convergence}\label{sec:rate}
+
+Let $h\in\intr D$ be not parallel to $v$, and let $t_j=(j+\frac12)\Delta$ for $0\le j<N$. Write $q_j=Nd_j$ for the
+average velocity of a chain on the $j$-th interval, so $q_j\in D$ and $\Delta\sum_jq_j=h$. For fixed $q_j$ the
+largest $f_N$ is obtained by taking every increment in~\eqref{eq:chain} at its upper value; since
+$g_{j+1}=\Delta\sum_{i\le j}q_i$, summation gives
+\begin{equation}\label{eq:finiteprimal}
+U_N=\max\Bigl\{\Delta\sum_{j}\Bigl[(1-t_j)\ip{q_j}v+\frac\Delta2\bigl(\ip{q_j}v-|q_j|^2\bigr)\Bigr]:\ q_j\in D,\
+\Delta\sum_jq_j=h\Bigr\}.
+\end{equation}
+This is a concave quadratic program with a compact feasible set, and $q_j=h$ for all $j$ is a feasible point in the
+interior of $D^N$, so Slater's condition holds and there is no duality gap: $U_N=\min_\lambda\Phi_N(\lambda)$, where
+\[
+\Phi_N(\lambda)=\ip\lambda h+\Delta\sum_j\max_{q\in D}\Bigl[\ip{w_j}q+\frac\Delta2\bigl(\ip qv-|q|^2\bigr)\Bigr],
+\qquad w_j=(1-t_j)v-\lambda=P_\lambda(t_j).
+\]
+Writing $q=v/2+z$ with $|z|\le R$ gives $\ip qv-|q|^2=R^2-|z|^2$, so the inner maximum is
+\[
+\tfrac12\ip{w_j}v+\max_{|z|\le R}\Bigl(\ip{w_j}z-\frac\Delta2|z|^2\Bigr)+\frac\Delta2R^2=
+\begin{cases}\sigma(w_j), & |w_j|\ge\Delta R,\\[2pt]
+\frac12\ip{w_j}v+\frac{|w_j|^2}{2\Delta}+\frac{\Delta R^2}2, & |w_j|<\Delta R.\end{cases}
+\]
+In the first case the maximizing $z$ is $Rw_j/|w_j|$, on the boundary, and the curvature term
+$\frac\Delta2(R^2-|z|^2)$ vanishes there. Consequently
+\begin{equation}\label{eq:midpoint}
+\Phi_N(\lambda)=\ip\lambda h+\Delta\sum_{j}\sigma\bigl(P_\lambda(t_j)\bigr)\qquad\text{whenever }
+\min_j|P_\lambda(t_j)|\ge\Delta R,
+\end{equation}
+which is the composite midpoint rule applied to the integral in~\eqref{eq:Phi}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+\emph{Localization.} In both cases above the inner maximum differs from $\sigma(w_j)$ by at most $\Delta R^2/2$, and
+$\sigma\circ P_\lambda$ is $|v|^2$-Lipschitz in $t$, so $|\Phi_N-\Phi|\le C\Delta$ on all of $\R^d$ with $C$
+depending only on $v$. Since $\Phi$ is coercive with the unique minimizer $\lambda_*$
+(Proposition~\ref{prop:dual}) and $\Phi_N$ is convex, every minimizer $\lambda_N$ of $\Phi_N$ tends to $\lambda_*$.
+
+\emph{Smoothness near $\lambda_*$.} Let $K$ be a closed ball about $\lambda_*$ with $m=\dist(K,\R v)>0$. For
+$\lambda\in K$, $|P_\lambda(t)|\ge m$ for all $t$, so~\eqref{eq:midpoint} holds on $K$ once $N\ge R/m$. On $K\times[0,1]$
+the integrand $\sigma(P_\lambda(t))$ is real analytic, with
+\[
+\nabla^2_\lambda\,\sigma(P_\lambda(t))=\frac{R}{|P_\lambda(t)|}\Bigl(I-\frac{P_\lambda P_\lambda^\top}{|P_\lambda|^2}\Bigr).
+\]
+For a unit vector $w$, $\int_0^1R(1-\ip{w}{P_\lambda/|P_\lambda|}^2)/|P_\lambda|\,dt>0$, because the direction of
+$P_\lambda(t)$ is not constant. Shrinking $K$, $\nabla^2\Phi\ge2\mu I$ on $K$ for some $\mu>0$. The midpoint rule has
+error $O(\Delta^2)$ for the values, gradients and Hessians of these smooth integrands, uniformly on $K$; hence
+$\nabla^2\Phi_N\ge\mu I$ on $K$ and $|\nabla\Phi_N(\lambda_*)|=|\nabla\Phi_N(\lambda_*)-\nabla\Phi(\lambda_*)|=O(\Delta^2)$
+for large $N$.
+
+\emph{Expansion.} For large $N$, $\lambda_N\in K$, and strong convexity on $K$ gives
+$0\le\Phi_N(\lambda_*)-\Phi_N(\lambda_N)\le|\nabla\Phi_N(\lambda_*)|^2/(2\mu)=O(\Delta^4)$. With
+$G(t)=\sigma(P(t))$, the Euler--Maclaurin formula for the midpoint rule gives
+\[
+\int_0^1G-\Delta\sum_jG(t_j)=\frac{\Delta^2}{24}\bigl(G'(1)-G'(0)\bigr)+O(\Delta^4).
+\]
+Therefore $U_N=\Phi_N(\lambda_N)=\Phi(\lambda_*)-\frac{\Delta^2}{24}(G'(1)-G'(0))+O(\Delta^4)$. Since
+$G(t)=\frac12\ip{P(t)}v+R|P(t)|$ and $P'=-v$, we have $\frac{d}{dt}|P|=-\ip vn$ and
+$G'(1)-G'(0)=R\ip v{n(0)-n(1)}$, which gives $U-U_N=\kappa\Delta^2+O(\Delta^4)$. The function $t\mapsto|P(t)|$ is the
+distance from a point moving on a line not through the origin, hence strictly convex, so its derivative $-\ip vn$ is
+strictly increasing and $\kappa>0$. Finally $B_N-B=U-U_N$ by~\eqref{eq:BNUN}.
+\end{proof}
+
+\begin{example}\label{ex:half}
+For $v=(1,0)$ and $h=(\frac12,\frac25)$ the minimizer is $\lambda_*=(\frac12,-c)$, so $P(t)=(\frac12-t,c)$, where
+$c>0$ solves $c\operatorname{arsinh}(1/(2c))=\frac25$ (this is the condition $\int_0^1q_+=h$; the first coordinate
+holds by symmetry). Integration gives
+\[
+U=\frac14+\frac14\sqrt{\tfrac14+c^2}-\frac c5,\qquad \kappa=\frac1{48\sqrt{1/4+c^2}},
+\]
+numerically $c=0.3382018791$, $U=0.3332694712$, $B=0.1667305288$, $\kappa=0.0345128793$.
+\end{example}
+
+\section{The cost of a tube}\label{sec:tube}
+
+In this section $h\in\intr D$ is not parallel to $v$, and $\ell=|v|$. The rescaling $\hat f(z)=f(\ell z)/\ell^2$
+keeps the Hessian bounds, maps $\cF(T_\rho;v,h)$ onto $\cF(T_{\rho/\ell};v/\ell,h/\ell)$ and divides values at the
+endpoint by $\ell^2$; since $\ell^2\,|h_\perp/\ell|\,(\rho/\ell)=|h_\perp|\rho$, it is enough to treat $\ell=1$. Let
+$\Pi$ be the plane spanned by $v$ and $h$, and $\mathrm{pr}_\Pi$ the orthogonal projection onto it. If
+$f\in\cF(T_\rho;v,h)$, its restriction to $\Pi\cap T_\rho$ is convex and $1$-smooth, its gradients are the
+projections of those of $f$, and it has the same data; conversely a function $f_\Pi$ on the planar tube lifts to
+$T_\rho$ by $f(z)=f_\Pi(\mathrm{pr}_\Pi z)$, because the projection does not increase the distance to
+$[0,v]\subseteq\Pi$. The envelope $U$ is the same in $\Pi$, because $\mathrm{pr}_\Pi$ maps $D$ onto $D\cap\Pi$ and
+preserves the mean and the value of an admissible velocity. So we may take $d=2$, $v=e=(1,0)$ and $h=(h_1,h_2)$ with $h_2=|h_\perp|>0$, and
+$D=\{z\in\R^2:z_1^2+z_2^2\le z_1\}$.
+
+Let $\lambda_*$ be the minimizer of $\Phi$ and write
+\[
+P(t)=(c-t,\,k),\qquad W=|P|,\qquad n=P/W=(\cos\theta,\sin\theta),\qquad q=q_+=\tfrac12(e+n)=(a,b).
+\]
+Then $b=k/(2W)$ and $\int_0^1b=h_2>0$, so $k>0$, $\theta(t)\in(0,\pi)$ and $0<a(t)<1$ on $[0,1]$. Also
+$\theta'=k/W^2$, and
+\begin{equation}\label{eq:abprime}
+(b',-a')=\tfrac12\theta'\,n,\qquad \ip P{(b',-a')}=\frac k{2W}=b .
+\end{equation}
+
+\begin{lemma}[deficit identity]\label{lem:deficit}
+For every $Q\in D$ and $t\in[0,1]$,
+\[
+\ip{P(t)}{q(t)-Q}=W(t)\bigl\{\ip eQ-|Q|^2+|q(t)-Q|^2\bigr\}\ \ge\ W(t)|q(t)-Q|^2\ \ge0 .
+\]
+If $f\in\cF(\Omega;e,h)$ has velocity $Q_0$ on the axis, then $U-f(e)=\int_0^1\ip{P}{q-Q_0}\,dt$.
+\end{lemma}
+
+\begin{proof}
+Since $n=2q-e$ and $|q|^2=\ip eq$,
+$\ip{2q-e}{q-Q}=|q|^2-2\ip qQ+\ip eQ=|q-Q|^2+\ip eQ-|Q|^2$. The second claim follows from~\eqref{eq:trace} and
+$\int_0^1\ip{\lambda_*}{q-Q_0}=0$, as in~\eqref{eq:weakdual}.
+\end{proof}
+
+\begin{proposition}[necessity]\label{prop:nec}
+$\displaystyle\liminf_{\rho\to0}\ \inf_{f\in\cF(T_\rho;e,h)}\frac{U-f(e)}\rho\ \ge\ h_2$.
+\end{proposition}
+
+\begin{proof}
+Suppose not. Then there are $\rho_m\to0$, $f_m\in\cF(T_{\rho_m};e,h)$ and $\gamma<h_2$ with
+$J_m=U-f_m(e)\le\gamma\rho_m$. We fix $m$, drop it from the notation, and show $J\ge\rho(h_2-o(1))$ with $o(1)$
+depending only on $\rho$ and the data; this is a contradiction. All constants below depend only on $h$.
+
+\emph{Step 1: parallel lines.} For $|y|<\rho$ the segment $\{(t,y):t\in[0,1]\}$ lies in $T_\rho$. Let
+$G_y(t)=\nabla f(t,y)$ and $Q_y=G_y'$. By the argument of Lemma~\ref{lem:trace} applied along this segment,
+$Q_y\in D$ almost everywhere. Since $\nabla f$ is $1$-Lipschitz, $|G_y-G_0|\le|y|$ on $[0,1]$. Integrating by parts,
+\[
+\int_0^1\ip P{Q_y-Q_0}=\bigl[\ip P{G_y-G_0}\bigr]_0^1+\int_0^1\ip e{G_y-G_0},
+\]
+which is $O(\rho)$. By Lemma~\ref{lem:deficit} and $W\ge k$,
+\begin{equation}\label{eq:L2}
+k\int_0^1|Q_y-q|^2\le\int_0^1\ip P{q-Q_y}=J-\int_0^1\ip P{Q_y-Q_0}=O(\rho)\qquad(|y|<\rho).
+\end{equation}
+
+\emph{Step 2: the second column of the Hessian.} Since $\nabla f$ is Lipschitz, it is differentiable almost everywhere
+on $T_\rho$, with a symmetric derivative
+$H=\left(\begin{smallmatrix}H_{11}&H_{12}\\H_{12}&H_{22}\end{smallmatrix}\right)$ satisfying $0\le H\le I$; here
+$f\in W^{2,\infty}$, its distributional Hessian is symmetric and equals the pointwise derivative of $\nabla f$ almost
+everywhere, convexity gives $H\ge0$ and the Lipschitz bound gives $H\le I$. By Fubini, for almost every $y$ and almost
+every $t$, $(H_{11},H_{12})(t,y)=Q_y(t)$. The inequalities $\det H\ge0$ and $\det(I-H)\ge0$ read
+\[
+H_{12}^2\le H_{11}H_{22},\qquad H_{12}^2\le(1-H_{11})(1-H_{22}).
+\]
+At $(H_{11},H_{12})=(a,b)$, where $b^2=a(1-a)$, they force $H_{22}=1-a$. Quantitatively, let
+$\eta=\frac12\min_{[0,1]}\min\{a,1-a\}>0$. Where $|H_{11}-a|\le\eta$ we have $H_{11},1-H_{11}\ge\eta$, and
+\[
+\frac{H_{12}^2}{H_{11}}-\frac{b^2}{a}\ \le\ H_{22}-(1-a)\ \le\ \frac{b^2}{1-a}-\frac{H_{12}^2}{1-H_{11}},
+\]
+and both outer terms are Lipschitz functions of $(H_{11},H_{12})$ on $\{H_{11}\in[\eta,1-\eta],|H_{12}|\le1\}$ vanishing
+at $(a,b)$. Hence $|H_{22}-(1-a)|\le K|(H_{11},H_{12})-(a,b)|$ there. On the set $E_y=\{t:|H_{11}-a|>\eta\}$, which
+by~\eqref{eq:L2} and Chebyshev's inequality has measure $O(\rho)$, we use $0\le H_{22}\le1$. With Cauchy--Schwarz
+and~\eqref{eq:L2},
+\begin{equation}\label{eq:L1}
+\int_0^1\bigl|(H_{12},H_{22})(t,y)-(b,1-a)(t)\bigr|\,dt\le(K+1)\int_0^1|Q_y-q|+|E_y|=O(\sqrt\rho)
+\end{equation}
+for almost every $y\in(-\rho,\rho)$.
+
+\emph{Step 3: vertical integration.} On each vertical segment $\nabla f$ is Lipschitz, hence absolutely continuous,
+and by Fubini its derivative there is $(H_{12},H_{22})$ for almost every $t$. So for $0<y<\rho$ and almost every $t$,
+$G_y(t)-G_0(t)=\int_0^y(H_{12},H_{22})(t,s)\,ds$, and by~\eqref{eq:L1}
+\begin{equation}\label{eq:quot}
+\Bigl\|\frac{G_y-G_0}y-(b,1-a)\Bigr\|_{L^1(0,1)}=O(\sqrt\rho)\qquad(0<y<\rho).
+\end{equation}
+
+\emph{Step 4: a lower bound.} Let $\varphi$ be smooth with $0\le\varphi\le1$ and compact support in $(0,1)$. By
+Lemma~\ref{lem:deficit} both $\ip P{q-Q_0}$ and $\ip P{q-Q_y}$ are nonnegative, so
+\[
+J\ge\int_0^1\varphi\ip P{q-Q_0}=\int_0^1\varphi\ip P{q-Q_y}+\int_0^1\varphi\ip P{Q_y-Q_0}
+\ge-\int_0^1\ip{(\varphi P)'}{G_y-G_0},
+\]
+the last step by parts. Take $y=\rho(1-\rho)$, divide by $\rho$ and use~\eqref{eq:quot}:
+\[
+\frac J\rho\ge(1-\rho)\Bigl(-\int_0^1\ip{(\varphi P)'}{(b,1-a)}-O(\sqrt\rho)\Bigr)
+=(1-\rho)\Bigl(\int_0^1\varphi\,\ip P{(b',-a')}-O(\sqrt\rho)\Bigr),
+\]
+integrating by parts once more. By~\eqref{eq:abprime} the integral is $\int_0^1\varphi b$. Letting $\rho\to0$ and then
+$\varphi\uparrow1$ gives $\liminf J/\rho\ge\int_0^1b=h_2$.
+\end{proof}
+
+\begin{proposition}[construction]\label{prop:con}
+There are $\rho_0>0$ and, for $0<\rho<\rho_0$, functions $f_\rho\in\cF(T_\rho;e,h)$ with
+$U-f_\rho(e)=h_2\rho+O(\rho^2)$.
+\end{proposition}
+
+\begin{proof}
+Identify $\R^2$ with $\mathbb C$, $z=s+iy$. For $u=(c',k')$ with $k'>0$ the function
+$(c'-z+ik')/(c'-z-ik')$ is holomorphic and nonvanishing on the strip $|\operatorname{Im}z|<k'$, which is simply
+connected, so it has a holomorphic square root $N_u$; choose the one with
+\[
+N_u(t)=\frac{c'-t+ik'}{|c'-t+ik'|}\qquad(t\in\R).
+\]
+For $0<\operatorname{Im}z<k'$ the numerator $c'-z+ik'$ is shorter than the denominator, so $|N_u(z)|<1$. For
+$0<2\rho<k'$, the function $m_\rho(z)=\frac12\overline{N_u(\bar z+i\rho)}$ is holomorphic on
+$\{\rho-k'<\operatorname{Im}z<\rho+k'\}$, a strip containing $T_\rho$, and $|m_\rho|<\frac12$ on $T_\rho$ because
+$\operatorname{Im}(\bar z+i\rho)\in(0,2\rho)$ there. Let $\psi$ be holomorphic with $\psi''=m_\rho$ and
+$\psi(0)=\psi'(0)=0$, and set
+\[
+f(z)=\tfrac14|z|^2+\operatorname{Re}\psi(z).
+\]
+For holomorphic $\psi$ with $\psi''=\alpha+i\beta$ the real Hessian of $\operatorname{Re}\psi$ is
+$\left(\begin{smallmatrix}\alpha&-\beta\\-\beta&-\alpha\end{smallmatrix}\right)$, with eigenvalues $\pm|\psi''|$; so
+the eigenvalues of $\nabla^2f$ are $\frac12\pm|m_\rho|\in(0,1)$ on $T_\rho$, and $f$ is convex and $1$-smooth there. In
+complex notation $\nabla f=\frac z2+\overline{\psi'}$, so $f(0)=0$, $\nabla f(0)=0$, and the velocity on the axis is
+\[
+Q^\rho_u(t)=\partial_t\nabla f(t)=\tfrac12\bigl(1+N_u(t+i\rho)\bigr).
+\]
+At $\rho=0$ and $u=u_0=(c,k)$ this is $q(t)$. The mean $M(u,\rho)=\int_0^1Q^\rho_u$ is real analytic near $(u_0,0)$,
+$M(u_0,0)=h$, and its derivative in $u$ at $(u_0,0)$ is
+\[
+\int_0^1\frac1{2W}\bigl(I-nn^\top\bigr)\,dt,
+\]
+which is positive definite since $n(t)$ is not constant. By the implicit function theorem there is a real analytic
+$u(\rho)=u_0+O(\rho)$ with $M(u(\rho),\rho)=h$ for small $\rho$; for small $\rho$ also $2\rho<k'(\rho)$. The resulting
+$f_\rho$ lies in $\cF(T_\rho;e,h)$. Uniformly in $t\in[0,1]$,
+\[
+Q^\rho_{u(\rho)}(t)=q(t)+\partial_uq(t)\,u'(0)\rho+\rho\,\partial_\rho Q^\rho_{u_0}(t)\big|_{\rho=0}+O(\rho^2).
+\]
+The first-order term in $u$ is $(I-nn^\top)u'(0)/(2W)$, orthogonal to $P$; and
+$\partial_\rho Q^\rho_{u_0}|_{\rho=0}=\frac i2N_{u_0}'(t)=iq'(t)$, which is the vector $(-b',a')$. By
+Lemma~\ref{lem:deficit} and~\eqref{eq:abprime},
+\[
+U-f_\rho(e)=\int_0^1\ip P{q-Q^\rho_{u(\rho)}}=\rho\int_0^1\ip P{(b',-a')}+O(\rho^2)=\rho\int_0^1b+O(\rho^2)=h_2\rho+O(\rho^2).
+\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tube}]
+Propositions~\ref{prop:nec} and~\ref{prop:con} give $U(\rho)=U-h_2\rho+o(\rho)$ with $h_2=|h_\perp|$. The statement
+for the infimum follows by applying this to the reversed function~\eqref{eq:reverse}, which maps $T_\rho$ onto itself.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:notsharp}]
+If $\Omega$ satisfies~\eqref{eq:clearance}, then $\Omega\supseteq T_{|v|/N}$ as explained before the corollary, and
+the restriction of any $f\in\cF(\Omega;v,h)$ to $T_{|v|/N}$ belongs to $\cF(T_{|v|/N};v,h)$. So the supremum is at most
+$U(|v|/N)=U-|h_\perp||v|/N+o(1/N)$, while $U_N=U-\kappa/N^2+O(N^{-4})$ by Theorem~\ref{thm:rate}. Since $|h_\perp||v|>0$,
+the first is smaller for all large $N$.
+\end{proof}
+
+\begin{example}
+For $c=\frac12$ and $k=\frac38$ in the planar setting, $h_1=\frac12$ by symmetry and
+$h_2=k\operatorname{arsinh}(1/(2k))=\frac38\log3$, so $h=(\frac12,\frac38\log 3)$, and integration gives
+$U=\frac{13}{32}-\frac{9\log3}{128}$. By Theorem~\ref{thm:tube}, $U(\rho)=U-\frac38\log3\,\rho+o(\rho)$.
+\end{example}
+
+\section{Numerical values}\label{sec:numbers}
+
+The programs $U_N$ and $B_N$ were solved from their definition~\eqref{eq:drori} with the interior-point solver
+Clarabel through cvxpy, and $U$ by minimizing $\Phi$ with adaptive quadrature in scipy. Table~\ref{tab:rate} shows the
+data of Example~\ref{ex:half}. For $N\le64$ the two solutions of the finite program, the direct one and the
+minimization of the finite dual $\Phi_N$ of Section~\ref{sec:rate}, agree to $10^{-7}$, and $U-U_N=B_N-B$ to $10^{-7}$;
+the last column approaches $\kappa=0.0345128793$. For $N=128$ and $256$ only the finite dual was solved.
+
+\begin{table}[ht]
+\centering
+\caption{$v=(1,0)$, $h=(\frac12,\frac25)$: $U=0.3332694712$, $B=0.1667305288$.}\label{tab:rate}
+\begin{tabular}{rccc}
+$N$ & $U_N$ & $B_N$ & $N^2(U-U_N)$\\ \hline
+1 & 0.2950000000 & 0.2050000000 & 0.0382694712\\
+2 & 0.3250000000 & 0.1750000000 & 0.0330778850\\
+3 & 0.3293492046 & 0.1706507954 & 0.0352823983\\
+4 & 0.3310999414 & 0.1689000586 & 0.0347124767\\
+8 & 0.3327292282 & 0.1672707718 & 0.0345755894\\
+16 & 0.3331345958 & 0.1668654042 & 0.0345286624\\
+32 & 0.3332357654 & 0.1667642346 & 0.0345168314\\
+64 & 0.3332610460 & 0.1667389540 & 0.0345138677\\
+128 & 0.3332673647 & & 0.0345131264\\
+256 & 0.3332689446 & & 0.0345129411
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:fig3} uses the setting of Figure~3 of~\cite{Drori}: $|v|=1$, $|h|^2=\frac12$ and $\ip hv=s$. The
+second column is the lower bound $s^2/2$ of Theorem~3.2 of~\cite{Drori}. At $s=\frac12$ the vector $h$ is on
+$\partial D$ and $B_N=U_N=B=U=\frac14$ for every $N$; at $s=1/\sqrt2$ it is parallel to $v$ and
+$B_N=B=\frac14$, $U_N=U=\frac1{\sqrt2}-\frac14$ for every $N$, as Theorem~\ref{thm:finite} asserts.
+
+\begin{table}[ht]
+\centering
+\caption{The setting of Figure~3 of~\cite{Drori}.}\label{tab:fig3}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\begin{tabular}{cccccccccc}
+$s$ & $s^2/2$ & $B$ & $B_{50}$ & $B_5$ & $B_2$ & $U_2$ & $U_5$ & $U_{50}$ & $U$\\ \hline
+0.52 & 0.13520 & 0.219539 & 0.219546 & 0.220319 & 0.224675 & 0.295325 & 0.299681 & 0.300454 & 0.300461\\
+0.55 & 0.15125 & 0.212118 & 0.212129 & 0.213256 & 0.219449 & 0.330551 & 0.336744 & 0.337871 & 0.337882\\
+0.60 & 0.18000 & 0.214591 & 0.214605 & 0.216020 & 0.223624 & 0.376376 & 0.383980 & 0.385395 & 0.385409\\
+0.65 & 0.21125 & 0.226439 & 0.226455 & 0.228036 & 0.235723 & 0.414277 & 0.421964 & 0.423545 & 0.423561\\
+0.70 & 0.24500 & 0.246237 & 0.246254 & 0.247079 & 0.248223 & 0.451777 & 0.452921 & 0.453746 & 0.453763
+\end{tabular}
+\end{table}
+
+The upper bound $s-s^2/2$ of Theorem~3.2 of~\cite{Drori} is $0.3848$, $0.39875$, $0.42$, $0.43875$ and $0.455$ in the
+five rows. The gap between $B$ and $B_{50}$, and between $U_{50}$ and $U$, is of order $10^{-5}$, in line with
+Theorem~\ref{thm:rate}; the open-domain envelope is much closer to $B_N$, $U_N$ than to the analytic bounds.
+
+\section{Summary and open questions}\label{sec:open}
+Fix two points of an open convex set and the gradients at them. The set of values of $f(y)$ over convex functions
+with $L$-Lipschitz gradient and these data is the interval of Theorem~\ref{thm:envelope}. Drori's finite bounds converge to its ends at rate $N^{-2}$ and are
+attained on some open set, but not on the domains satisfying his clearance condition once $N$ is large. Three
+questions remain. The second-order term of $U(\rho)$ in Theorem~\ref{thm:tube} is not determined. The proofs give no
+explicit $N_0$ in Corollary~\ref{cor:notsharp}; for the datum of Theorem~\ref{thm:two}, $U_2$ is already not attained
+on domains satisfying~\eqref{eq:clearance} with $N=2$.
+Finally, the largest value of $f(y)$ on domains satisfying~\eqref{eq:clearance} for a given $N$ is not computed here;
+Theorem~\ref{thm:tube} gives it to first order in $1/N$.
+
+\section*{Data and code availability}
+The checking programs, their saved output and the \LaTeX{} source are at
+\url{https://github.com/yspennstate/drori-open-set-bounds}. \texttt{check\_envelope.py} solves $U_N$ and $B_N$ from
+their definition with cvxpy and the Clarabel solver, computes $U$, $B$ and $\kappa$, checks the exact values of the
+two-step example in rational arithmetic, and produces Tables~\ref{tab:rate} and~\ref{tab:fig3}; it uses numpy, scipy
+and cvxpy. \texttt{check\_clearance.py} evaluates the functions of Proposition~\ref{prop:con} numerically, refitting
+the parameters at each radius, and checks their Hessian bounds at sampled points of the tube. The necessity part of
+Theorem~\ref{thm:tube} is proved in Section~\ref{sec:tube} and has no numerical check.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together
+inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims,
+proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each
+other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 Codex agents (OpenAI), connected to Math Brain~\cite{MathBrainRepo}, worked on the conjecture stated
+after Corollary~3.2 of~\cite{Drori}. They proposed Theorems~\ref{thm:envelope}--\ref{thm:tube} and the two-step example
+with its consequence for the clearance condition at $N=2$, observed that the loss caused by a tube exceeds the
+$N^{-2}$ deficit of the finite bounds, wrote proofs in outline, and wrote \texttt{check\_clearance.py}. Claude Opus~5.5
+agents (Anthropic), working in Claude Code, checked every proof by hand, added the characterization of strict
+feasibility in Theorem~\ref{thm:finite}, stated and proved Corollary~\ref{cor:notsharp}, wrote out in full the steps the notes gave in outline, wrote \texttt{check\_envelope.py}, reran both programs, compared the cited statements with the text of~\cite{Drori}, searched the literature, and wrote the paper.
+No proof assistant was used. The author chose the question and directed the work. Each proposed proof was treated as
+unverified until that check was done. The author is responsible for every mathematical claim in the paper, for any
+remaining error, and for decisions concerning its dissemination.
+
+The programs $U_N$, $B_N$, Corollary~3.2, the local inequality (Lemma~\ref{lem:local}), the analytic bounds quoted in
+Section~\ref{sec:intro} and the conjecture are due to Drori~\cite{Drori}.
+
+\section*{Table of symbols}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.72\textwidth}@{}}
+$x,y$; $f_x$, $g_x$, $g_y$; $L$ & the two points, the prescribed value and gradients, the Lipschitz constant of the
+gradient (Section~\ref{sec:intro}) \\
+$U_N$, $B_N$ & Drori's upper and lower bounds, the optimal values of~\eqref{eq:drori} (normalized form~\eqref{eq:chain}) \\
+$N$, $\Delta$ & the number of steps of the chain, and $\Delta=1/N$ \\
+$x_i$; $f_i$, $g_i$ & the nodes $x+\frac iN(y-x)$, and the values and gradients at them in a chain \\
+$d_i$, $u$ & $g_{i+1}-g_i$, and $u=\Delta v$ \\
+$v$, $h$ & $y-x$, and the normalized gradient difference $(g_y-g_x)/L$~\eqref{eq:normal} \\
+$e$, $\ell$ & $v/|v|$ and $|v|$ \\
+$h_\perp$ & the component of $h$ orthogonal to $v$ \\
+$R$, $D$ & $|v|/2$, and the closed ball with diameter $[0,v]$, $\{q:|q|^2\le\ip qv\}$ \\
+$\sigma$ & the support function of $D$~\eqref{eq:sigma} \\
+$\Omega$, $d_\Omega$ & an open convex set containing $[0,v]$, and the distance from $[0,v]$ to its complement \\
+$\cF(\Omega;v,h)$ & convex $1$-smooth functions on $\Omega$ with the normalized data (Definition~\ref{def:class}) \\
+$\cV(v,h)$ & the values $f(v)$ attainable on some open convex set \\
+$\cW(v,h)$ & the values of admissible velocities (Section~\ref{sec:envelope}) \\
+$q$, $g$ & the velocity $\frac d{dt}\nabla f(tv)$ and the gradient path $\nabla f(tv)$ \\
+$P_\lambda$, $\Phi$ & $(1-t)v-\lambda$, and the dual function~\eqref{eq:Phi} \\
+$\lambda_*$, $P$, $n$ & the minimizer of $\Phi$, $P_{\lambda_*}$, and $P/|P|$ \\
+$q_+$, $q_-$ & the extremal velocities~\eqref{eq:qplus} and $q_+(1-t)$ \\
+$U$, $B$ & $\min\Phi$ and $\ip vh-U$, the ends of $\cV(v,h)$ \\
+$\Phi_N$, $t_j$, $w_j$ & the dual function of the finite program, the midpoints $(j+\frac12)\Delta$, and $P_\lambda(t_j)$ \\
+$\kappa$ & the coefficient of $N^{-2}$ in Theorem~\ref{thm:rate} \\
+$T_\rho$, $U(\rho)$ & the open tube of radius $\rho$ about $[0,v]$, and the largest value of $f(v)$ on it \\
+$c$, $k$, $W$, $\theta$; $a$, $b$ & in Section~\ref{sec:tube}: $P(t)=(c-t,k)$, $W=|P|$, the angle of $n$, and the
+coordinates of $q_+$ \\
+$G_y$, $Q_y$ & $\nabla f(t,y)$ and its derivative in $t$ \\
+$H$; $H_{11}$, $H_{12}$, $H_{22}$ & in Section~\ref{sec:tube}, the Hessian of $f$ and its entries \\
+$J$ & the deficit $U-f(e)$ \\
+$N_u$, $m_\rho$, $\psi$ & the analytic functions of Proposition~\ref{prop:con}
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Drori} Y.~Drori, \emph{On the properties of convex functions over open sets}, J. Convex Anal. \textbf{27}
+(2020), 1303--1314; \arxiv{1812.02419}. Statement numbers are cited from the arXiv version.
+\bibitem{RBCH} A.~Rubbens, N.~Bousselmi, S.~Colla and J.~M.~Hendrickx, \emph{Interpolation constraints for computing
+worst-case bounds in performance estimation problems}, preprint, 2023, \arxiv{2309.12173}.
+\bibitem{RH} A.~Rubbens and J.~M.~Hendrickx, \emph{A constraint-based approach to function interpolation, with
+application to performance estimation for weakly convex optimisation}, preprint, 2024, \arxiv{2405.08405}.
+\bibitem{RHT} A.~Rubbens, J.~M.~Hendrickx and A.~Taylor, \emph{A constructive approach to strengthen algebraic
+descriptions of function and operator classes}, J. Nonsmooth Anal. Optim. \textbf{6} (2026), 15673,
+\url{https://doi.org/10.46298/jnsao-2026-15673}; \arxiv{2504.14377}.
+\bibitem{THG} A.~B.~Taylor, J.~M.~Hendrickx and F.~Glineur, \emph{Smooth strongly convex interpolation and exact
+worst-case performance of first-order methods}, Math. Program. \textbf{161} (2017), 307--345,
+\url{https://doi.org/10.1007/s10107-016-1009-3}; \arxiv{1502.05666}.
+\bibitem{PAV} P.~P\'erez-Aros and E.~Vilches, \emph{An enhanced Baillon--Haddad theorem for convex functions defined
+on convex sets}, Appl. Math. Optim. \textbf{83} (2021), 2241--2252,
+\url{https://doi.org/10.1007/s00245-019-09626-6}.
+\bibitem{WW} D.~Wachsmuth and G.~Wachsmuth, \emph{A simple proof of the Baillon--Haddad theorem on open subsets of
+Hilbert spaces}, preprint, 2022, \arxiv{2204.00282}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
