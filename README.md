@@ -17,8 +17,8 @@ Files:
 - `check_envelope.py`: solves Drori's programs for U_N and B_N directly (cvxpy with the Clarabel solver), computes
   the envelope (B,U) from its dual, checks the exact arithmetic of the two-step example (Theorem 1.4) and the N^-2
   rate (Theorem 1.5), and prints Tables 1 and 2 of Section 8. It needs numpy, scipy and cvxpy. The paper prints U_N
-  and B_N in Table 1 to eight digits, and B_50, U_50 at s = 0.52 in Table 2 from the finite dual, which bounds U_N
-  from above; the direct solver output in `checks_output.txt` differs from these in later digits.
+  and B_N in Table 1 to eight digits, and the N = 50 columns of Table 2 from the lines "N = 50 from the finite dual",
+  which bound U_N from above; at s = 0.52 the direct solver is 7e-7 higher.
 - `check_clearance.py`: evaluates the analytic tube functions of Proposition 7.3, checks their Hessians against
   independent quadrature and finite differences, and fits the slope of Theorem 1.6. It needs numpy and scipy.
 - `checks_output.txt`: the output of both scripts, run from a clean copy of this repository. The solver warning at

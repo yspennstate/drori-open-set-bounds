@@ -113,6 +113,10 @@ for s in (0.52, 0.55, 0.6, 0.65, 0.7):
     assert row[0] <= B + 1e-9 and B < vals[50][0] < vals[5][0] <= vals[2][0]
     assert vals[2][1] <= vals[5][1] < vals[50][1] < U <= row[-1] + 1e-9
     print(f"  {s:.2f}  " + "  ".join(f"{x:.8f}" for x in row))
+    # Table 2 prints U_50 from the finite dual Phi_50, an upper bound on U_50 by weak duality, and B_50 = s - U_50.
+    ud = min(finite_dual(h, 50, x0) for x0 in (lam, np.array([0.5, -0.3]), np.array([0.5, 0.3]), np.array([0.0, 0.0])))
+    assert ud <= vals[50][1] + 1e-9 and vals[50][1] - ud < 2e-6
+    print(f"        N = 50 from the finite dual: B_50={s - ud:.8f}  U_50={ud:.8f}  (direct solver minus dual: {vals[50][1] - ud:.1e})")
 
 # 3. Boundary and collinear ends of that range.
 for s, label in ((0.5, "boundary h.v = |h|^2"), (sqrt(0.5), "collinear h = v/sqrt2")):

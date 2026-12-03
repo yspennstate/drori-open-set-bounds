@@ -1,5 +1,5 @@
 == check_envelope.py
-check_envelope.py:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+/Users/yitzchakshmalo/drori_fix/run/check_envelope.py:30: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
   prob.solve(solver=cp.CLARABEL, tol_gap_abs=1e-9, tol_gap_rel=1e-9, tol_feas=1e-9)
 two-step example: q0=(4/5,2/5), q1=(1/5,2/5), U_2=13/40, excess 3/25 delta^2 (exact)
 h=(1/2,2/5): c=0.338201879085, U=0.333269471239 (closed form), B=0.166730528761, kappa=0.0345128793 (closed form 0.0345128793)
@@ -17,10 +17,15 @@ h=(1/2,2/5): c=0.338201879085, U=0.333269471239 (closed form), B=0.166730528761,
 Figure 3 setting (|y|=1, |f'(y)|^2=1/2):
   s     Thm3.2 low  B           B_50        B_5         B_2         U_2         U_5         U_50        U           Thm3.2 up
   0.52  0.13520000  0.21953914  0.21954619  0.22031905  0.22467542  0.29532458  0.29968095  0.30045381  0.30046086  0.38480000
+        N = 50 from the finite dual: B_50=0.21954687  U_50=0.30045313  (direct solver minus dual: 6.8e-07)
   0.55  0.15125000  0.21211807  0.21212937  0.21325634  0.21944878  0.33055122  0.33674366  0.33787063  0.33788193  0.39875000
+        N = 50 from the finite dual: B_50=0.21212937  U_50=0.33787063  (direct solver minus dual: 1.8e-09)
   0.60  0.18000000  0.21459080  0.21460503  0.21601990  0.22362374  0.37637626  0.38398010  0.38539497  0.38540920  0.42000000
+        N = 50 from the finite dual: B_50=0.21460503  U_50=0.38539497  (direct solver minus dual: 2.8e-10)
   0.65  0.21125000  0.22643925  0.22645503  0.22803585  0.23572330  0.41427670  0.42196415  0.42354497  0.42356075  0.43875000
+        N = 50 from the finite dual: B_50=0.22645504  U_50=0.42354496  (direct solver minus dual: 6.6e-09)
   0.70  0.24500000  0.24623744  0.24625405  0.24707915  0.24822330  0.45177670  0.45292085  0.45374595  0.45376256  0.45500000
+        N = 50 from the finite dual: B_50=0.24625405  U_50=0.45374595  (direct solver minus dual: 4.9e-10)
   boundary h.v = |h|^2: B_8=0.24999993  U_8=0.25000008  (exact 0.25000000, 0.25000000; no strictly feasible point)
   collinear h = v/sqrt2: B_8=0.25000000  U_8=0.45710678  (exact 0.25000000, 0.45710678; B_N = B and U_N = U)
 all assertions passed

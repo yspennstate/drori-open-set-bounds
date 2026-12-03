@@ -803,8 +803,9 @@ Clarabel through cvxpy, and $U$ by minimizing $\Phi$ with adaptive quadrature in
 data of Example~\ref{ex:half}. For $N\le64$ the two solutions of the finite program, the direct one and the
 minimization of the finite dual $\Phi_N$ of Section~\ref{sec:rate}, agree to $10^{-7}$, and $U-U_N=B_N-B$ to $10^{-7}$;
 the last column approaches $\kappa=0.0345128793$. For $N=128$ and $256$ only the finite dual was solved. By weak
-duality every value of $\Phi_N$ bounds $U_N$ from above; in Table~\ref{tab:fig3} the entries $B_{50}$ and $U_{50}$ at
-$s=0.52$ come from $\Phi_{50}$, which lies $7\cdot10^{-7}$ below the value returned by the direct solver.
+duality every value of $\Phi_N$ bounds $U_N$ from above. In Table~\ref{tab:fig3} the columns $B_{50}$ and $U_{50}$
+come from the minimum of $\Phi_{50}$; at $s=0.52$ it lies $7\cdot10^{-7}$ below the value returned by the direct
+solver, and in the other rows the two agree to $10^{-8}$.
 
 \begin{table}[ht]
 \centering
