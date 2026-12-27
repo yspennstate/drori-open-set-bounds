@@ -1,5 +1,7 @@
 # Two-point bounds for smooth convex functions on open sets
 
+[Paper (PDF)](paper/main.pdf)
+
 Yitzchak Shmalo, December 2026. Zenodo: https://doi.org/10.5281/zenodo.24783462
 
 For convex functions with Lipschitz gradient on an open convex set, Drori (J. Convex Anal. 27 (2020), 1303-1314,
